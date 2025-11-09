@@ -1,0 +1,83 @@
+You are a senior full-stack developer. 
+Build a modern, responsive eCommerce web application using Next.js (or React + Express if preferred) with Prisma + MySQL (or SQLite for quick testing). 
+The project should have the following features:
+
+---
+
+### 🌐 1. Pages Structure
+
+#### 🏠 Home Page:
+- Clean hero section highlighting the single product: “Custom Watch Leather Belt”.
+- Section to **update or announce upcoming events, sales, or news** dynamically via admin panel.
+- Display featured images and short product highlights.
+- Navigation bar: Home | Product | Reviews | Admin | Contact.
+
+#### 🛍️ Product Page:
+- Display single product details (title, description, price, main image, multiple angle images).
+- Include category field (even though only one product for now — allow adding categories later).
+- Add “Add to Cart” and “Buy Now” buttons.
+- Include stock availability and optional “customization” input (e.g., wrist size, color).
+
+#### 💳 Payment Integration:
+- Integrate **Stripe** or **PayPal sandbox** payment system.
+- After successful purchase, store order details in the database.
+
+#### 💬 Review Page:
+- Customers can leave product reviews (name, rating, message).
+- Reviews should be stored in the database.
+- Reviews automatically appear on the public **Review Page** (sorted newest first).
+
+---
+
+### 🧑‍💼 2. Admin Panel (Role-Based Access)
+
+- Implement login system with **role-based authentication** using JWT or NextAuth.
+- Two roles: 
+  - **Admin:** Full access (add/update/delete events, manage product details, categories, reviews, and users).
+  - **Editor:** Limited access (update homepage events or product description only).
+- Admin dashboard sections:
+  - Manage Events (add/edit/delete)
+  - Manage Product (update info, upload images, edit price, assign categories)
+  - Manage Reviews (approve or delete)
+  - View Orders
+
+---
+
+### ⚙️ 3. Database Schema (Prisma or Sequelize)
+
+Define models for:
+- `User` (id, name, email, passwordHash, role)
+- `Product` (id, name, description, price, categoryId, images[], stock)
+- `Category` (id, name)
+- `Event` (id, title, content, date)
+- `Review` (id, userId, productId, rating, comment, createdAt)
+- `Order` (id, userId, productId, paymentStatus, createdAt)
+
+---
+
+### 🎨 4. UI/UX
+- Use TailwindCSS for modern responsive styling.
+- Keep design clean and minimal with soft shadows and rounded corners.
+- Add toast notifications for actions (login success, review added, payment done, etc.).
+- Add loading states for all API actions.
+
+---
+
+### 🚀 5. Tech Stack
+- **Frontend:** Next.js + TailwindCSS
+- **Backend:** Next.js API routes (or Express.js)
+- **Database:** Prisma + MySQL (or SQLite)
+- **Auth:** JWT or NextAuth
+- **Payment:** Stripe/PayPal sandbox
+- **Deployment:** Replit-compatible
+
+---
+
+### 🧩 6. Bonus (Optional)
+- Add dark/light theme toggle.
+- Add email notification when a new review or order is made (can be dummy for now).
+
+---
+
+Generate **clean, modular, and production-ready code** with comments explaining each section.
+Include example `.env` keys for database and payment configuration.
